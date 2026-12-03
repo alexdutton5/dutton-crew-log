@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dutton Plumbing — Business Line Inbox</title>
+<meta name="description" content="Text and call customers back from the Dutton Plumbing business number, 602-989-9913.">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DP Inbox">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Dutton Plumbing Inbox","short_name":"DP Inbox","display":"standalone","start_url":".","background_color":"%230a0a0a","theme_color":"%230a0a0a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%231e3a8a%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e3a8a'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E">
+<style>
+  /* Dutton Plumbing — Business Line Inbox (dark, matches the crew-log app) */
+  :root {
+    --bg: #0a0a0a; --card: #171717; --card2: #212121; --ink: #f5f5f5;
+    --muted: #a3a3a3; --line: #2e2e2e; --input-bg: #0f0f0f; --input-line: #3d3d3d;
+    --blue: #2563eb; --blue-dark: #1d4ed8; --blue-tint: #1e3a8a;
+    --radius: 16px; --shadow: 0 2px 12px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px; line-height: 1.45; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+
+  /* header */
+  .app-header { background: #0a0a0a; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 5; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-badge { width: 46px; height: 46px; border-radius: 50%; background: #1c2b4a;
+    border: 1px solid #2c4a7c; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; }
+  .brand-name { font-weight: 700; letter-spacing: .04em; }
+  .brand-sub { color: var(--muted); font-size: 13px; }
+  .icon-btn { background: var(--card2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px; }
+
+  /* conversation list */
+  .conv { display: flex; gap: 12px; width: 100%; text-align: left; background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+    margin: 12px 0; color: var(--ink); box-shadow: var(--shadow); }
+  .conv:active { background: var(--card2); }
+  .conv-main { flex: 1; min-width: 0; }
+  .conv-top { display: flex; justify-content: space-between; gap: 8px; }
+  .conv-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv-time { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .conv-preview { color: var(--muted); font-size: 14px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .conv.unread .conv-name { color: #fff; }
+  .conv.unread .conv-preview { color: var(--ink); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
+    align-self: center; flex: none; visibility: hidden; }
+  .conv.unread .dot { visibility: visible; }
+  .empty { color: var(--muted); text-align: center; padding: 48px 16px; }
+
+  /* thread */
+  .thread-head { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+  .thread-title { flex: 1; min-width: 0; }
+  .thread-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thread-num { color: var(--muted); font-size: 13px; }
+  .call-btn { background: #14532d; color: #f0fdf4; border: 1px solid #166534;
+    border-radius: 10px; padding: 9px 14px; font-weight: 600; }
+  .msgs { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; }
+  .bubble { max-width: 82%; padding: 10px 12px; border-radius: 16px; white-space: pre-wrap;
+    word-wrap: break-word; }
+  .bubble.in { background: var(--card2); border: 1px solid var(--line); align-self: flex-start;
+    border-bottom-left-radius: 4px; }
+  .bubble.out { background: var(--blue); color: #fff; align-self: flex-end;
+    border-bottom-right-radius: 4px; }
+  .bubble .tag { display: block; font-size: 11px; opacity: .75; margin-bottom: 3px; }
+  .bubble .when { display: block; font-size: 11px; opacity: .6; margin-top: 4px; text-align: right; }
+  .day-sep { text-align: center; color: var(--muted); font-size: 12px; margin: 10px 0 2px; }
+
+  /* reply bar */
+  .replybar { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line);
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
+  .replyrow { display: flex; gap: 8px; align-items: flex-end; }
+  .replyrow textarea { flex: 1; background: var(--input-bg); color: var(--ink);
+    border: 1px solid var(--input-line); border-radius: 12px; padding: 10px 12px;
+    font: inherit; resize: none; max-height: 120px; }
+  .send-btn { background: var(--blue); color: #fff; border: none; border-radius: 12px;
+    padding: 11px 18px; font-weight: 600; }
+  .send-btn:disabled { background: var(--blue-dark); opacity: .6; }
+  .status { color: var(--muted); font-size: 13px; min-height: 18px; padding-top: 6px; }
+  .status.err { color: #f87171; }
+
+  /* gate / setup overlays */
+  .overlay { position: fixed; inset: 0; background: var(--bg); z-index: 20;
+    display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .gate-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; max-width: 380px; width: 100%; box-shadow: var(--shadow); }
+  .gate-card h1 { font-size: 20px; margin: 0 0 6px; }
+  .gate-card p { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .gate-card input { width: 100%; background: var(--input-bg); color: var(--ink);
+    border: 1px solid var(--input-line); border-radius: 12px; padding: 12px;
+    font: inherit; margin-bottom: 12px; }
+  .gate-card .big-btn { width: 100%; background: var(--blue); color: #fff; border: none;
+    border-radius: 12px; padding: 13px; font-weight: 600; margin-bottom: 10px; }
+  .gate-card .alt-btn { width: 100%; background: var(--card2); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 12px; padding: 13px; font-weight: 600;
+    margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">&#128736;</div>
+      <div>
+        <div class="brand-name">DUTTON PLUMBING</div>
+        <div class="brand-sub">Business Line Inbox &middot; 602-989-9913</div>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="settings-btn" title="Settings">&#9881;</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- conversation list -->
+  <section id="view-list">
+    <div id="conv-list"></div>
+    <div class="empty hidden" id="list-empty">No conversations yet.<br>When a customer texts 602-989-9913, it shows up here.</div>
+    <div class="empty hidden" id="list-error">Couldn&rsquo;t load messages. Check your connection &mdash; this refreshes on its own every 15 seconds.</div>
+  </section>
+
+  <!-- one conversation -->
+  <section id="view-thread" class="hidden">
+    <div class="thread-head">
+      <button type="button" class="icon-btn" id="back-btn">&larr; All</button>
+      <div class="thread-title">
+        <div class="thread-name" id="thread-name"></div>
+        <div class="thread-num" id="thread-num"></div>
+      </div>
+      <button type="button" class="call-btn" id="call-btn">&#128222; Call</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="replybar">
+      <div class="replyrow">
+        <textarea id="reply-box" rows="2" placeholder="Text back as Dutton Plumbing&hellip;"></textarea>
+        <button type="button" class="send-btn" id="send-btn">Send</button>
+      </div>
+      <div class="status" id="send-status"></div>
+    </div>
+  </section>
+</main>
+
+<!-- PIN gate -->
+<div class="overlay hidden" id="gate-pin">
+  <div class="gate-card">
+    <h1>Inbox PIN</h1>
+    <p>Enter the inbox PIN to use the business line. It stays saved on this phone.</p>
+    <input type="password" id="pin-input" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <button type="button" class="big-btn" id="pin-save">Unlock</button>
+    <div class="status err" id="pin-error"></div>
+  </div>
+</div>
+
+<!-- which phone is this -->
+<div class="overlay hidden" id="gate-cell">
+  <div class="gate-card">
+    <h1>Whose phone is this?</h1>
+    <p>Used when you tap Call &mdash; Twilio rings your cell first, then connects you to the customer from the business number.</p>
+    <button type="button" class="big-btn" data-cell="+14806534605">I&rsquo;m Alex &middot; 480-653-4605</button>
+    <button type="button" class="alt-btn" data-cell="+16028108551">I&rsquo;m Mike &middot; 602-810-8551</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= config (same Supabase project as the crew-log app) ===== */
+const SUPABASE_URL = "https://ittajrrehfgukynxudlg.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0dGFqcnJlaGZndWt5bnh1ZGxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEzMzI2NjEsImV4cCI6MjEwNjkwODY2MX0.KnsDeIwYpdRtOB09h2_Su-TseR4mIQNbBljCzJAmN8M";
+const FUNCTION_BASE = SUPABASE_URL + "/functions/v1/twilio-webhook";
+const BUSINESS_NUMBER = "+16029899913";
+const CELLS = { "+14806534605": "alex", "+16028108551": "mike" };
+
+const LS_PIN = "dutton_inbox_pin", LS_CELL = "dutton_inbox_cell", LS_SEEN = "dutton_inbox_seen";
+
+/* ================= state ================================================= */
+let messages = [];        // raw intake_messages rows, newest first
+let contacts = {};        // phone -> intake_contacts row
+let current = null;       // phone number of the open conversation, or null
+let deepLinkHandled = false;
+
+/* ================= tiny helpers ========================================== */
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function digits(s) { return String(s ?? "").replace(/[^\d]/g, ""); }
+function sameNumber(a, b) { return digits(a).slice(-10) === digits(b).slice(-10) && digits(a).length >= 10; }
+function prettyNumber(n) {
+  const d = digits(n);
+  if (d.length === 11 && d.startsWith("1")) return `(${d.slice(1,4)}) ${d.slice(4,7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+  return n || "";
+}
+function contactName(phone) {
+  const c = contacts[phone];
+  if (!c) return prettyNumber(phone);
+  const bits = [c.contact_name, c.client_name].filter(Boolean);
+  return bits.length ? bits.join(" · ") : prettyNumber(phone);
+}
+function fmtTime(iso) {
+  const d = new Date(iso), now = new Date();
+  const sameDay = d.toDateString() === now.toDateString();
+  const yest = new Date(now); yest.setDate(now.getDate() - 1);
+  const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (sameDay) return time;
+  if (d.toDateString() === yest.toDateString()) return "Yesterday " + time;
+  return d.toLocaleDateString([], { month: "short", day: "numeric" }) + " " + time;
+}
+function getSeen() { try { return JSON.parse(localStorage.getItem(LS_SEEN) || "{}"); } catch { return {}; } }
+function markSeen(phone) {
+  const seen = getSeen(); seen[phone] = new Date().toISOString();
+  localStorage.setItem(LS_SEEN, JSON.stringify(seen));
+}
+
+/* The other party on a message row: inbound -> the sender; outbound -> who
+   we sent it to. Rows to/from our own cells or the business number itself
+   (notification pings, etc.) aren't customer conversations. */
+function counterparty(m) {
+  const n = m.direction === "inbound" ? m.from_number : m.to_number;
+  if (!n || n === BUSINESS_NUMBER || CELLS[n]) return null;
+  return n;
+}
+
+/* ================= data ================================================== */
+async function restGet(path) {
+  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY },
+  });
+  if (!res.ok) throw new Error("REST " + res.status);
+  return res.json();
+}
+
+async function refresh() {
+  try {
+    const rows = await restGet(
+      "intake_messages?select=id,created_at,direction,channel,from_number,to_number,body,media_urls" +
+      "&order=created_at.desc&limit=500");
+    messages = rows;
+    $("list-error").classList.add("hidden");
+  } catch (e) {
+    $("list-error").classList.remove("hidden");
+    return;
+  }
+  // Contacts are best-effort — the inbox works fine with bare numbers.
+  try {
+    const cs = await restGet("intake_contacts?select=phone,client_name,contact_name,site");
+    contacts = {}; for (const c of cs) contacts[c.phone] = c;
+  } catch (e) { /* keep whatever we had */ }
+
+  renderList();
+  if (current) renderThread(false);
+
+  // Notification-text deep link: ?c=<number> opens that conversation once.
+  if (!deepLinkHandled) {
+    deepLinkHandled = true;
+    const c = new URLSearchParams(location.search).get("c");
+    if (c) {
+      const match = conversations().find((v) => sameNumber(v.phone, c));
+      openConversation(match ? match.phone : c);
+    }
+  }
+}
+
+function conversations() {
+  const byPhone = new Map();
+  for (const m of messages) {           // messages are newest-first
+    const p = counterparty(m);
+    if (!p) continue;
+    if (!byPhone.has(p)) byPhone.set(p, { phone: p, last: m, unread: false });
+    const v = byPhone.get(p);
+    const seenAt = getSeen()[p] || "";
+    if (m.direction === "inbound" && m.created_at > seenAt) v.unread = true;
+  }
+  return [...byPhone.values()];        // already latest-first
+}
+
+function threadMessages(phone) {
+  return messages.filter((m) => counterparty(m) === phone).slice().reverse();
+}
+
+/* ================= rendering ============================================= */
+function previewText(m) {
+  let t = m.body || "";
+  if (m.channel === "voicemail") t = "🎙 Voicemail: " + t;
+  else if (m.channel === "call") t = "📞 " + (t || "Call");
+  else if (m.media_urls && m.media_urls.length) t = (t ? t + " " : "") + "📷 Photo";
+  if (m.direction === "outbound" && m.channel !== "call") t = "You: " + t;
+  return t;
+}
+
+function renderList() {
+  const convs = conversations();
+  const el = $("conv-list");
+  $("list-empty").classList.toggle("hidden", convs.length > 0);
+  el.innerHTML = convs.map((v) => `
+    <button type="button" class="conv ${v.unread ? "unread" : ""}" data-phone="${esc(v.phone)}">
+      <div class="conv-main">
+        <div class="conv-top">
+          <span class="conv-name">${esc(contactName(v.phone))}</span>
+          <span class="conv-time">${esc(fmtTime(v.last.created_at))}</span>
+        </div>
+        <div class="conv-preview">${esc(previewText(v.last))}</div>
+      </div>
+      <span class="dot"></span>
+    </button>`).join("");
+  el.querySelectorAll(".conv").forEach((b) =>
+    b.addEventListener("click", () => openConversation(b.dataset.phone)));
+}
+
+function renderThread(scrollToBottom = true) {
+  const msgs = threadMessages(current);
+  $("thread-name").textContent = contactName(current);
+  $("thread-num").textContent = prettyNumber(current);
+  let lastDay = "";
+  $("msgs").innerHTML = msgs.map((m) => {
+    const day = new Date(m.created_at).toDateString();
+    const sep = day !== lastDay ? `<div class="day-sep">${esc(new Date(m.created_at).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }))}</div>` : "";
+    lastDay = day;
+    let tag = "";
+    if (m.channel === "voicemail") tag = `<span class="tag">🎙 Voicemail</span>`;
+    else if (m.channel === "call") tag = `<span class="tag">📞 Call</span>`;
+    else if (m.media_urls && m.media_urls.length) tag = `<span class="tag">📷 Photo attached</span>`;
+    const body = m.body || (m.channel === "voicemail" ? "(no transcript)" : "");
+    return sep + `<div class="bubble ${m.direction === "inbound" ? "in" : "out"}">${tag}${esc(body)}<span class="when">${esc(fmtTime(m.created_at))}</span></div>`;
+  }).join("");
+  if (scrollToBottom) window.scrollTo(0, document.body.scrollHeight);
+}
+
+function openConversation(phone) {
+  current = phone;
+  markSeen(phone);
+  $("view-list").classList.add("hidden");
+  $("view-thread").classList.remove("hidden");
+  setStatus("");
+  renderThread(true);
+  renderList();
+}
+
+function closeConversation() {
+  current = null;
+  $("view-thread").classList.add("hidden");
+  $("view-list").classList.remove("hidden");
+  renderList();
+}
+
+/* ================= actions =============================================== */
+function setStatus(text, isErr = false) {
+  const s = $("send-status");
+  s.textContent = text;
+  s.classList.toggle("err", isErr);
+}
+
+async function apiPost(path, payload) {
+  const res = await fetch(FUNCTION_BASE + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-inbox-pin": localStorage.getItem(LS_PIN) || "" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) {           // PIN changed/wrong — ask again
+    localStorage.removeItem(LS_PIN);
+    showGates();
+    throw new Error("PIN was rejected — enter it again.");
+  }
+  if (!res.ok || !data.ok) throw new Error(data.error || ("Request failed (" + res.status + ")"));
+  return data;
+}
+
+async function sendReply() {
+  const box = $("reply-box");
+  const body = box.value.trim();
+  if (!body || !current) return;
+  const btn = $("send-btn");
+  btn.disabled = true; setStatus("Sending…");
+  try {
+    await apiPost("/send", { to: current, body, by: CELLS[localStorage.getItem(LS_CELL)] || "" });
+    box.value = "";
+    setStatus("Sent ✓");
+    await refresh();
+    renderThread(true);
+  } catch (e) {
+    setStatus(e.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function callCustomer() {
+  if (!current) return;
+  const myCell = localStorage.getItem(LS_CELL);
+  if (!myCell) { showGates(); return; }
+  setStatus("Calling your phone first — answer it and you'll be connected to the customer…");
+  try {
+    await apiPost("/call", { to: current, from_cell: myCell });
+    setStatus("📞 Your phone should be ringing now — answer to connect.");
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+/* ================= gates (PIN + whose phone) ============================= */
+function showGates() {
+  const needPin = !localStorage.getItem(LS_PIN);
+  const needCell = !localStorage.getItem(LS_CELL);
+  $("gate-pin").classList.toggle("hidden", !needPin);
+  $("gate-cell").classList.toggle("hidden", needPin || !needCell);
+}
+
+$("pin-save").addEventListener("click", () => {
+  const pin = $("pin-input").value.trim();
+  if (!pin) { $("pin-error").textContent = "Enter the PIN first."; return; }
+  localStorage.setItem(LS_PIN, pin);
+  $("pin-error").textContent = "";
+  showGates();
+});
+$("pin-input").addEventListener("keydown", (e) => { if (e.key === "Enter") $("pin-save").click(); });
+
+document.querySelectorAll("#gate-cell [data-cell]").forEach((b) =>
+  b.addEventListener("click", () => {
+    localStorage.setItem(LS_CELL, b.dataset.cell);
+    showGates();
+  }));
+
+$("settings-btn").addEventListener("click", () => {
+  if (confirm("Reset this phone's inbox settings (PIN + whose phone)? You'll be asked again.")) {
+    localStorage.removeItem(LS_PIN);
+    localStorage.removeItem(LS_CELL);
+    showGates();
+  }
+});
+
+$("back-btn").addEventListener("click", closeConversation);
+$("send-btn").addEventListener("click", sendReply);
+$("call-btn").addEventListener("click", callCustomer);
+$("reply-box").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendReply(); }
+});
+
+/* ================= go ==================================================== */
+showGates();
+refresh();
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>
